@@ -1,0 +1,38 @@
+menu "Oído speech recognition"
+
+    config OIDO_FLASH_MODELS
+        bool "Download the Oído model files and write them with idf.py flash (non-commercial license)"
+        default n
+        help
+            Downloads oido_v2b.tnm (acoustic model, 5.9 MB) and oido_v2.tlm (language model, 1.3 MB) from
+            github.com/lokutor-ai/oido at a fixed commit, checks their SHA-256, and makes "idf.py flash" write them
+            to the partitions named below. They are not part of this component.
+
+            The model files are licensed under CC BY-NC-SA 4.0 with Lokutor's terms of use
+            (https://github.com/lokutor-ai/oido/blob/main/models/TERMS.md): NON-COMMERCIAL use only.
+            Any commercial use (products, devices, paid services, internal business use) needs a written
+            license from Lokutor: https://lokutor.com, contact@lokutor.com. Enable this only if you accept
+            those terms.
+
+    config OIDO_MODEL_PARTITION
+        string "Partition for the acoustic model"
+        depends on OIDO_FLASH_MODELS
+        default "oido_model"
+        help
+            A data partition of at least 0x5B0000 bytes.
+
+    config OIDO_FLASH_LM
+        bool "Also write the language model"
+        depends on OIDO_FLASH_MODELS
+        default y
+        help
+            The language model makes the recognizer more accurate (beam search). Without it, decoding is greedy.
+
+    config OIDO_LM_PARTITION
+        string "Partition for the language model"
+        depends on OIDO_FLASH_LM
+        default "oido_lm"
+        help
+            A data partition of at least 0x140000 bytes.
+
+endmenu

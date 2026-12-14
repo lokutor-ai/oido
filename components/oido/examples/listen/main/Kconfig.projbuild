@@ -1,0 +1,31 @@
+menu "Oído listen example"
+    choice OIDO_SOURCE
+        prompt "Audio source"
+        default OIDO_SOURCE_USB
+        config OIDO_SOURCE_USB
+            bool "USB: 16 kHz audio sent by a computer (usb_listen.py), no microphone needed"
+        config OIDO_SOURCE_I2S
+            bool "I2S MEMS microphone (INMP441 or similar, L/R pin to GND)"
+    endchoice
+    config OIDO_I2S_BCLK
+        int "I2S BCLK (SCK) GPIO"
+        depends on OIDO_SOURCE_I2S
+        default 4
+    config OIDO_I2S_WS
+        int "I2S WS GPIO"
+        depends on OIDO_SOURCE_I2S
+        default 5
+    config OIDO_I2S_DIN
+        int "I2S data (SD) GPIO"
+        depends on OIDO_SOURCE_I2S
+        default 6
+    config OIDO_GAIN_X10
+        int "Input gain x10 (10 = 1.0): aim for a near voice at an RMS of 1,000-3,000 (printed after each utterance)"
+        default 10
+    config OIDO_KEYWORDS
+        string "Keyword boosting: comma-separated words or phrases to prefer (empty = off)"
+        default ""
+    config OIDO_EARLY
+        bool "Early finish (the text is completed while the end-of-utterance silence is being watched)"
+        default y
+endmenu

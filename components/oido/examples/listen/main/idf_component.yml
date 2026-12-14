@@ -1,0 +1,5 @@
+dependencies:
+  idf: ">=5.3"
+  lokutor/oido:
+    version: "*"
+    override_path: "../../../"

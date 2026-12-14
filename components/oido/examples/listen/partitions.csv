@@ -1,0 +1,7 @@
+# Oído listen example: fits 8 MB of flash (the recognizer's model and language model are memory-mapped, not copied)
+# Name,     Type, SubType, Offset,   Size
+nvs,        data, nvs,     0x9000,   0x6000
+phy_init,   data, phy,     0xf000,   0x1000
+factory,    app,  factory, 0x10000,  0x100000
+oido_model, data, 0x50,    0x110000, 0x5B0000
+oido_lm,    data, 0x51,    0x6C0000, 0x140000

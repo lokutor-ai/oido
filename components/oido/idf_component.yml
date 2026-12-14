@@ -1,0 +1,30 @@
+version: "0.1.0"
+description: "Oído: offline, open-vocabulary English speech recognition on one ESP32-S3 core (code GPL-3.0; model files CC BY-NC-SA 4.0, non-commercial, downloaded separately)"
+url: "https://github.com/lokutor-ai/oido"
+repository: "https://github.com/lokutor-ai/oido.git"
+repository_info:
+  path: "components/oido"
+documentation: "https://github.com/lokutor-ai/oido/tree/main/components/oido"
+issues: "https://github.com/lokutor-ai/oido/issues"
+license: "GPL-3.0-or-later"
+maintainers:
+  - "Lokutor <contact@lokutor.com>"
+targets:
+  - esp32s3
+tags:
+  - speech-recognition
+  - asr
+  - speech-to-text
+  - offline
+  - voice
+dependencies:
+  idf: ">=5.3"
+files:
+  exclude:
+    - "**/build/**"
+    - "**/managed_components/**"
+    - "**/sdkconfig"
+    - "**/sdkconfig.old"
+    - "**/dependencies.lock"
+    - "**/*.tnm"
+    - "**/*.tlm"

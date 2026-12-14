@@ -37,6 +37,15 @@ it took on the chip.
 
 </details>
 
+## Use it in your firmware
+
+- **ESP-IDF component** [`components/oido`](components/oido): the engine with a five-function API (`oido.h`), end-of-utterance
+  detection, keyword boosting and a `listen` example (I2S microphone, or audio from a computer over USB).
+- **Arduino library** [`arduino/LokutorOido`](arduino/LokutorOido) for arduino-esp32 3.x, with a `Listen` example.
+
+Both are GPLv3 code; the model files they use are non-commercial (CC BY-NC-SA 4.0) and are downloaded separately. Products need a
+commercial license (see [COMMERCIAL.md](COMMERCIAL.md)).
+
 ## Which model should I use?
 
 There is **one model per language**, and the models that stream also run in full-context ("utterance") mode.
